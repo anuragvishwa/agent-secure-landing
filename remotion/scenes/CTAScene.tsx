@@ -312,7 +312,7 @@ const BrandFooter = () => {
           color: "white",
         }}
       >
-        Agent Safety Check
+        Flexdash
       </span>
     </div>
   );

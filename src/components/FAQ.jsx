@@ -88,7 +88,7 @@ export function FAQ() {
             Frequently asked questions
           </h2>
           <p className="text-muted">
-            Everything you need to know about Agent Safety Check.
+            Everything you need to know about Flexdash.
           </p>
         </motion.div>
 

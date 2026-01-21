@@ -32,7 +32,7 @@ export function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 text-foreground">
           <Shield className="w-5 h-5 text-secondary" />
-          <span className="font-mono text-sm font-medium">Agent Safety Check</span>
+          <span className="font-mono text-sm font-medium">Flexdash</span>
         </Link>
 
         {/* Desktop Nav Links */}

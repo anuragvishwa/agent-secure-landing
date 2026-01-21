@@ -17,7 +17,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <a href="/" className="flex items-center gap-2 text-foreground mb-4">
               <Shield className="w-5 h-5 text-secondary" />
-              <span className="font-mono text-sm font-medium">Agent Safety Check</span>
+              <span className="font-mono text-sm font-medium">Flexdash</span>
             </a>
             <p className="text-muted text-sm leading-relaxed max-w-xs">
               The PR check that stops unsafe agent changes before they ship.
@@ -86,7 +86,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted text-sm font-mono">
-            © {currentYear} Agent Safety Check
+            © {currentYear} Flexdash
           </p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 bg-secondary rounded-full animate-blink" />

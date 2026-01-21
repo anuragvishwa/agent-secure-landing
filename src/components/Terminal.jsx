@@ -498,7 +498,7 @@ export function Terminal() {
         <div className="ml-auto font-mono text-xs text-gray-400 flex items-center gap-3">
           <span className="flex items-center">
             <span className={`w-2 h-2 rounded-full animate-blink mr-2 ${isFailScenario ? 'bg-red-500' : 'bg-secondary'}`} />
-            agent-safety-check
+            flexdash
           </span>
           <span className="text-gray-500">|</span>
           <span className="text-gray-500">acme/agents</span>

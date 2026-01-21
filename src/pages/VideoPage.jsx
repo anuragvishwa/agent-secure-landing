@@ -12,8 +12,8 @@ const VideoLoader = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    import('../../remotion/AgentSafetyVideo').then((mod) => {
-      setVideoComponent(() => mod.AgentSafetyVideo);
+    import('../../remotion/FlexdashVideo').then((mod) => {
+      setVideoComponent(() => mod.FlexdashVideo);
       setIsLoading(false);
     });
   }, []);
@@ -87,7 +87,7 @@ export function VideoPage() {
             </Link>
             <Link to="/" className="flex items-center gap-2 text-white">
               <Shield className="w-5 h-5 text-primary" />
-              <span className="font-mono text-sm font-medium">Agent Safety Check</span>
+              <span className="font-mono text-sm font-medium">Flexdash</span>
             </Link>
           </div>
         </header>
@@ -104,7 +104,7 @@ export function VideoPage() {
                 See it in <span className="text-primary font-semibold">action</span>
               </h1>
               <p className="text-lg text-white/60 max-w-2xl mx-auto">
-                Watch how Agent Safety Check protects your AI agents with deterministic security checks on every PR.
+                Watch how Flexdash protects your AI agents with deterministic security checks on every PR.
               </p>
             </div>
 

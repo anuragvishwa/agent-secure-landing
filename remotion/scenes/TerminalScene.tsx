@@ -20,8 +20,8 @@ type TerminalLine = {
 };
 
 const terminalLines: TerminalLine[] = [
-  { type: "comment", text: "# Agent Safety Check v1.2.0", delay: 30 },
-  { type: "command", text: "$ agent-safety-check run --pr 847", delay: 60 },
+  { type: "comment", text: "# Flexdash v1.2.0", delay: 30 },
+  { type: "command", text: "$ flexdash run --pr 847", delay: 60 },
   { type: "blank", text: "", delay: 100 },
   { type: "info", text: "→ Scanning agent manifest...", delay: 110 },
   { type: "info", text: "→ Running safety test suite...", delay: 150 },
@@ -404,7 +404,7 @@ export const TerminalScene = () => {
                 fontFamily: monoFont,
               }}
             >
-              agent-safety-check — zsh — 80×24
+              flexdash — zsh — 80×24
             </span>
           </div>
 

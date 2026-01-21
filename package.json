@@ -1,5 +1,5 @@
 {
-  "name": "agent-safety-check",
+  "name": "flexdash",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "remotion": "remotion studio remotion/index.ts",
-    "remotion:build": "remotion render remotion/index.ts AgentSafetyCheck out/video.mp4"
+    "remotion:build": "remotion render remotion/index.ts Flexdash out/video.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.407",

@@ -10,7 +10,7 @@ import { CTAScene } from "./scenes/CTAScene";
 // Total duration: ~45 seconds at 30fps = 1350 frames
 // Scene durations designed for comfortable viewing pace
 
-export const AgentSafetyVideo = () => {
+export const FlexdashVideo = () => {
   return (
     <TransitionSeries>
       {/* Scene 1: Hero - Brand intro (7s = 210 frames) */}

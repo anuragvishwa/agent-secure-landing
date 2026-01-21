@@ -420,7 +420,7 @@ function ExampleCard({ scenarios, isPassing, delay }) {
         </div>
         <div className="flex-1 flex items-center justify-center gap-1.5">
           <Shield className={`w-3 h-3 ${isPassing ? 'text-green-400' : 'text-red-400'}`} />
-          <span className="font-mono text-[10px] text-gray-400">agent-safety-check</span>
+          <span className="font-mono text-[10px] text-gray-400">flexdash</span>
         </div>
         <motion.div
           className={`w-1.5 h-1.5 rounded-full ${isPassing ? 'bg-green-500' : 'bg-red-500'}`}
@@ -473,7 +473,7 @@ function ExampleCard({ scenarios, isPassing, delay }) {
             </motion.div>
             <div>
               <h3 className="font-mono text-xs font-medium text-white">
-                Agent Safety Check — <span className={example.statusColor}>{example.status}</span>
+                Flexdash — <span className={example.statusColor}>{example.status}</span>
               </h3>
             </div>
           </div>

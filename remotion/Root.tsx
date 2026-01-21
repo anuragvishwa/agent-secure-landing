@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { AgentSafetyVideo } from "./AgentSafetyVideo";
+import { FlexdashVideo } from "./FlexdashVideo";
 
 // Calculate total duration:
 // Hero: 210 frames
@@ -17,8 +17,8 @@ import { AgentSafetyVideo } from "./AgentSafetyVideo";
 export const RemotionRoot = () => {
   return (
     <Composition
-      id="AgentSafetyCheck"
-      component={AgentSafetyVideo}
+      id="Flexdash"
+      component={FlexdashVideo}
       durationInFrames={1410}
       fps={30}
       width={1920}
