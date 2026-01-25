@@ -42,8 +42,8 @@ function StepCard({ step, index, isActive }) {
     <div
       className={`group relative rounded-xl transition-all duration-300 p-5
         ${isActive
-          ? 'bg-white border border-border shadow-sm'
-          : 'bg-transparent border border-transparent hover:bg-canvas/50'
+          ? 'bg-white/[0.05] border border-white/20 shadow-sm'
+          : 'bg-transparent border border-transparent hover:bg-white/[0.02]'
         }
       `}
     >
@@ -52,8 +52,8 @@ function StepCard({ step, index, isActive }) {
         <span
           className={`flex-shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full font-mono text-xs font-medium transition-colors duration-300 ${
             isActive
-              ? 'bg-secondary text-white'
-              : 'bg-muted/10 text-muted'
+              ? 'bg-primary text-black'
+              : 'bg-white/10 text-white/50'
           }`}
         >
           {index + 1}
@@ -64,12 +64,12 @@ function StepCard({ step, index, isActive }) {
           <div className="flex items-center gap-2 mb-2">
             <Icon
               className={`w-5 h-5 transition-colors duration-300 ${
-                isActive ? 'text-secondary' : 'text-muted/50'
+                isActive ? 'text-primary' : 'text-white/40'
               }`}
             />
             <h3
               className={`font-medium text-base transition-colors duration-300 ${
-                isActive ? 'text-foreground' : 'text-muted'
+                isActive ? 'text-white' : 'text-white/60'
               }`}
             >
               {step.title}
@@ -79,7 +79,7 @@ function StepCard({ step, index, isActive }) {
           {/* Description */}
           <p
             className={`text-sm leading-relaxed transition-colors duration-300 ${
-              isActive ? 'text-muted' : 'text-muted/40'
+              isActive ? 'text-white/60' : 'text-white/30'
             }`}
           >
             {step.description}
@@ -95,7 +95,7 @@ function StepConnector({ activeStep, totalSteps }) {
     <div className="hidden lg:flex absolute top-8 left-0 right-0 z-0 justify-between px-[3rem]">
       {[...Array(totalSteps - 1)].map((_, i) => (
         <div key={i} className="flex-1 flex items-center mx-4">
-          <div className="relative w-full h-px bg-border rounded-full overflow-hidden">
+          <div className="relative w-full h-px bg-white/10 rounded-full overflow-hidden">
             <div
               className={`absolute inset-y-0 left-0 bg-secondary/50 rounded-full transition-all duration-500 ${
                 activeStep > i ? 'w-full' : 'w-0'
@@ -155,16 +155,16 @@ export function HowItWorks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto"
+          className="text-center mb-16 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto border border-white/10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-canvas mb-6">
-            <ArrowRight className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs text-muted uppercase tracking-widest">How It Works</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] mb-6">
+            <ArrowRight className="w-4 h-4 text-primary" />
+            <span className="font-mono text-xs text-white/60 uppercase tracking-widest">How It Works</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-foreground mb-6">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white mb-6">
             Install and go
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             No repo indexing. No "read your entire codebase."
             <br className="hidden sm:block" />
             Just agent configs + deterministic checks.
@@ -172,7 +172,7 @@ export function HowItWorks() {
         </motion.div>
 
         {/* Steps */}
-        <div ref={stepsRef} className="relative bg-white/95 backdrop-blur-sm rounded-2xl p-6">
+        <div ref={stepsRef} className="relative bg-white/[0.02] backdrop-blur-sm rounded-2xl p-6 border border-white/10">
           <StepConnector activeStep={activeStep} totalSteps={steps.length} />
           <div className="grid md:grid-cols-5 gap-4 relative z-10">
             {steps.map((step, index) => (

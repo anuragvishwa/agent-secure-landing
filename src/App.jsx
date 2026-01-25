@@ -12,9 +12,24 @@ import { GlobalParticleBackground } from './components/GlobalParticleBackground'
 
 function App() {
   return (
-    <div className="min-h-screen bg-background relative">
-      {/* Fixed page-wide particle background */}
-      <GlobalParticleBackground />
+    <div className="min-h-screen bg-[#0a0a0a] relative overflow-hidden">
+      {/* Background effects */}
+      <div className="fixed inset-0">
+        <GlobalParticleBackground />
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0a0a]/50 to-[#0a0a0a]" />
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(34, 197, 94, 0.02) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(34, 197, 94, 0.02) 1px, transparent 1px)
+            `,
+            backgroundSize: '60px 60px',
+          }}
+        />
+      </div>
 
       {/* All content above particles */}
       <div className="relative z-10">

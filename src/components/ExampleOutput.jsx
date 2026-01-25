@@ -600,16 +600,16 @@ export function ExampleOutput() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto"
+          className="text-center mb-16 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto border border-white/10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-canvas mb-6">
-            <Shield className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs text-muted uppercase tracking-widest">Example Output</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] mb-6">
+            <Shield className="w-4 h-4 text-primary" />
+            <span className="font-mono text-xs text-white/60 uppercase tracking-widest">Example Output</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-foreground mb-6">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white mb-6">
             See what shows up on your PR
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             Instantly understandable to devs, security, and leadership.
           </p>
         </motion.div>

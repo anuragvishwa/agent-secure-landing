@@ -212,10 +212,10 @@ function FailureModeCard({ mode, index, isHighlighted, delay }) {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
       whileHover={{ scale: 1.02 }}
-      className={`relative bg-canvas border rounded-xl p-6 overflow-hidden transition-all duration-300 ${
+      className={`relative bg-white/[0.02] border rounded-xl p-6 overflow-hidden transition-all duration-300 ${
         isHighlighted
           ? `${mode.borderColor} shadow-lg`
-          : 'border-border hover:border-border-hover'
+          : 'border-white/10 hover:border-white/20'
       }`}
       style={{
         boxShadow: isHighlighted ? `0 10px 40px ${mode.shadowColor}` : undefined,
@@ -233,7 +233,7 @@ function FailureModeCard({ mode, index, isHighlighted, delay }) {
       <div className="flex items-start gap-4">
         {/* Icon with animation */}
         <motion.div
-          className={`p-2 rounded-lg bg-surface ${mode.color}`}
+          className={`p-2 rounded-lg bg-white/5 ${mode.color}`}
           animate={isHighlighted ? {
             rotate: [0, -5, 5, -5, 5, 0],
             scale: [1, 1.1, 1],
@@ -243,8 +243,8 @@ function FailureModeCard({ mode, index, isHighlighted, delay }) {
           <Icon className="w-5 h-5" />
         </motion.div>
         <div>
-          <h3 className="font-medium text-foreground mb-1">{mode.title}</h3>
-          <p className="text-sm text-muted">{mode.description}</p>
+          <h3 className="font-medium text-white mb-1">{mode.title}</h3>
+          <p className="text-sm text-white/60">{mode.description}</p>
         </div>
       </div>
 
@@ -330,18 +330,18 @@ export function WhyExists() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto"
+          className="text-center mb-16 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto border border-white/10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-canvas mb-6">
-            <Shield className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs text-muted uppercase tracking-widest">Why This Exists</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] mb-6">
+            <Shield className="w-4 h-4 text-primary" />
+            <span className="font-mono text-xs text-white/60 uppercase tracking-widest">Why This Exists</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-foreground mb-6">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white mb-6">
             Enterprises can't control their agents
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             Teams aren't rejecting agents because models are bad.
-            They're rejecting agents because <span className="text-foreground font-medium">they can't control them</span>.
+            They're rejecting agents because <span className="text-white font-medium">they can't control them</span>.
           </p>
         </motion.div>
 
@@ -364,9 +364,9 @@ export function WhyExists() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-canvas border border-border rounded-xl p-8"
+          className="bg-white/[0.02] border border-white/10 rounded-xl p-8"
         >
-          <h3 className="font-serif text-xl text-foreground mb-8 text-center">
+          <h3 className="font-serif text-xl text-white mb-8 text-center">
             Teams need guardrails that are:
           </h3>
 
@@ -386,8 +386,8 @@ export function WhyExists() {
                     isComplete={requirementsComplete[index]}
                     delay={index * 0.2}
                   />
-                  <h4 className="font-medium text-foreground mt-4 mb-1">{req.label}</h4>
-                  <p className="text-sm text-muted max-w-[180px]">{req.description}</p>
+                  <h4 className="font-medium text-white mt-4 mb-1">{req.label}</h4>
+                  <p className="text-sm text-white/60 max-w-[180px]">{req.description}</p>
                 </motion.div>
 
                 {index < requirements.length - 1 && (
@@ -417,8 +417,8 @@ export function WhyExists() {
                   delay={index * 0.2}
                 />
                 <div>
-                  <h4 className="font-medium text-foreground mb-0.5">{req.label}</h4>
-                  <p className="text-sm text-muted">{req.description}</p>
+                  <h4 className="font-medium text-white mb-0.5">{req.label}</h4>
+                  <p className="text-sm text-white/60">{req.description}</p>
                 </div>
               </motion.div>
             ))}

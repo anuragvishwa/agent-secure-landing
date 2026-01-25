@@ -4,23 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#ffffff',
-        canvas: '#ffffff',
-        surface: '#fafafa',
-        border: '#e5e5e5',
-        'border-hover': '#d4d4d4',
-        foreground: '#0a0a0a',
-        muted: '#71717a',
+        background: '#0a0a0a',
+        canvas: '#0a0a0a',
+        surface: '#111111',
+        border: 'rgba(255, 255, 255, 0.1)',
+        'border-hover': 'rgba(255, 255, 255, 0.2)',
+        foreground: '#ffffff',
+        muted: 'rgba(255, 255, 255, 0.6)',
         secondary: '#22c55e',
         danger: '#ef4444',
         warning: '#f59e0b',
         primary: {
           DEFAULT: '#22c55e',
-          foreground: '#ffffff',
+          foreground: '#0a0a0a',
         },
         accent: {
           DEFAULT: '#22c55e',
-          foreground: '#ffffff',
+          foreground: '#0a0a0a',
         },
       },
       fontFamily: {

@@ -11,15 +11,15 @@ export function Footer() {
 
   return (
     <footer className="py-16">
-      <div className="max-w-6xl mx-auto px-6 bg-white/95 backdrop-blur-sm rounded-2xl p-8">
+      <div className="max-w-6xl mx-auto px-6 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-8 border border-white/10">
         <div className="grid md:grid-cols-5 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <a href="/" className="flex items-center gap-2 text-foreground mb-4">
-              <Shield className="w-5 h-5 text-secondary" />
+            <a href="/" className="flex items-center gap-2 text-white mb-4">
+              <Shield className="w-5 h-5 text-primary" />
               <span className="font-mono text-sm font-medium">Flexdash</span>
             </a>
-            <p className="text-muted text-sm leading-relaxed max-w-xs">
+            <p className="text-white/60 text-sm leading-relaxed max-w-xs">
               The PR check that stops unsafe agent changes before they ship.
               Deterministic, auditable, CI-native.
             </p>
@@ -27,7 +27,7 @@ export function Footer() {
 
           {/* Product links */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-muted mb-4">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">
               Product
             </h4>
             <ul className="space-y-3">
@@ -35,7 +35,7 @@ export function Footer() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-muted hover:text-foreground transition-colors"
+                    className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -46,7 +46,7 @@ export function Footer() {
 
           {/* Resources links */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-muted mb-4">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">
               Resources
             </h4>
             <ul className="space-y-3">
@@ -54,7 +54,7 @@ export function Footer() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-muted hover:text-foreground transition-colors"
+                    className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -65,7 +65,7 @@ export function Footer() {
 
           {/* Legal links */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-muted mb-4">
+            <h4 className="font-mono text-xs uppercase tracking-widest text-white/40 mb-4">
               Legal
             </h4>
             <ul className="space-y-3">
@@ -73,7 +73,7 @@ export function Footer() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-muted hover:text-foreground transition-colors"
+                    className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -84,13 +84,13 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted text-sm font-mono">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-white/50 text-sm font-mono">
             © {currentYear} Flexdash
           </p>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-secondary rounded-full animate-blink" />
-            <span className="text-muted text-sm font-mono">Protecting your agents</span>
+            <span className="w-2 h-2 bg-primary rounded-full animate-blink" />
+            <span className="text-white/50 text-sm font-mono">Protecting your agents</span>
           </div>
         </div>
       </div>

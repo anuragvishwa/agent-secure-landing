@@ -58,22 +58,22 @@ function FeatureBlock({ feature, index }) {
     <div className="py-16 lg:py-24">
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         {/* Content */}
-        <div className={`${isReversed ? 'lg:order-2' : 'lg:order-1'} bg-white/95 backdrop-blur-sm rounded-2xl p-6 lg:p-8`}>
+        <div className={`${isReversed ? 'lg:order-2' : 'lg:order-1'} bg-white/[0.02] backdrop-blur-sm rounded-2xl p-6 lg:p-8 border border-white/10`}>
           {/* Label badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-canvas mb-6">
-            <Icon className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs uppercase tracking-widest text-secondary">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.02] mb-6">
+            <Icon className="w-4 h-4 text-primary" />
+            <span className="font-mono text-xs uppercase tracking-widest text-primary">
               {feature.label}
             </span>
           </div>
 
           {/* Title */}
-          <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light text-foreground mb-4 leading-tight">
+          <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light text-white mb-4 leading-tight">
             {feature.title}
           </h3>
 
           {/* Description */}
-          <p className="text-base lg:text-lg text-muted leading-relaxed mb-6 max-w-xl">
+          <p className="text-base lg:text-lg text-white/60 leading-relaxed mb-6 max-w-xl">
             {feature.description}
           </p>
 
@@ -81,8 +81,8 @@ function FeatureBlock({ feature, index }) {
           <ul className="space-y-3">
             {feature.bullets.map((bullet, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 bg-secondary rounded-full mt-2 flex-shrink-0" />
-                <span className="text-sm lg:text-base text-muted">{bullet}</span>
+                <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                <span className="text-sm lg:text-base text-white/60">{bullet}</span>
               </li>
             ))}
           </ul>
@@ -104,24 +104,24 @@ export function Features() {
     <section id="features" className="py-24">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-canvas mb-6">
-            <Shield className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs uppercase tracking-widest text-muted">
+        <div className="text-center mb-16 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto border border-white/10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] mb-6">
+            <Shield className="w-4 h-4 text-primary" />
+            <span className="font-mono text-xs uppercase tracking-widest text-white/60">
               What We Check
             </span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-foreground mb-6">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white mb-6">
             Three layers of agent security
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             Deterministic rules and tests that run on every PR — no LLM guesswork.
           </p>
         </div>
 
         {/* Feature blocks */}
-        <div className="divide-y divide-border">
+        <div className="divide-y divide-white/10">
           {features.map((feature, index) => (
             <FeatureBlock
               key={index}

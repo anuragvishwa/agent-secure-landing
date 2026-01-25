@@ -210,18 +210,18 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         {/* Announcement Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-surface mb-8">
-          <span className="w-2 h-4 bg-secondary animate-blink rounded-sm" />
-          <span className="font-mono text-xs text-muted">GitHub App • CI/CD Security</span>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] mb-8">
+          <span className="w-2 h-4 bg-primary animate-blink rounded-sm" />
+          <span className="font-mono text-xs text-white/60">GitHub App • CI/CD Security</span>
         </div>
 
         {/* Headline */}
-        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-foreground mb-6 leading-[1.1]">
+        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-white mb-6 leading-[1.1]">
           Crash tests for agents
         </h1>
 
         {/* Subtitle */}
-        <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
           Detects unsafe tool permissions and policy regressions and blocks merges when the risk is real.
         </p>
 
@@ -229,13 +229,13 @@ export function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
           <a
             href="#"
-            className="bg-secondary text-background px-8 py-3 rounded-md font-mono text-sm font-medium hover:bg-secondary/90 transition-colors"
+            className="bg-primary text-black px-8 py-3 rounded-xl font-mono text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
           >
             Install GitHub App
           </a>
           <Link
             to="/video"
-            className="border border-border px-8 py-3 rounded-md font-mono text-sm text-foreground hover:bg-surface transition-colors"
+            className="border border-white/10 bg-white/5 px-8 py-3 rounded-xl font-mono text-sm text-white hover:bg-white/10 transition-colors"
           >
             Watch Demo
           </Link>
@@ -247,7 +247,7 @@ export function Hero() {
             (item) => (
               <span
                 key={item}
-                className="px-3 py-1 rounded-full border border-border bg-surface font-mono text-xs text-muted"
+                className="px-3 py-1 rounded-full border border-white/10 bg-white/[0.02] font-mono text-xs text-white/50"
               >
                 {item}
               </span>
