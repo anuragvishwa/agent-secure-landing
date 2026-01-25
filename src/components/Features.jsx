@@ -58,7 +58,7 @@ function FeatureBlock({ feature, index }) {
     <div className="py-16 lg:py-24">
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         {/* Content */}
-        <div className={isReversed ? 'lg:order-2' : 'lg:order-1'}>
+        <div className={`${isReversed ? 'lg:order-2' : 'lg:order-1'} bg-white/95 backdrop-blur-sm rounded-2xl p-6 lg:p-8`}>
           {/* Label badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-canvas mb-6">
             <Icon className="w-4 h-4 text-secondary" />
@@ -104,7 +104,7 @@ export function Features() {
     <section id="features" className="py-24">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-canvas mb-6">
             <Shield className="w-4 h-4 text-secondary" />
             <span className="font-mono text-xs uppercase tracking-widest text-muted">

@@ -155,7 +155,7 @@ export function HowItWorks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-16 bg-white/95 backdrop-blur-sm rounded-2xl p-8 max-w-3xl mx-auto"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-canvas mb-6">
             <ArrowRight className="w-4 h-4 text-secondary" />
@@ -172,7 +172,7 @@ export function HowItWorks() {
         </motion.div>
 
         {/* Steps */}
-        <div ref={stepsRef} className="relative">
+        <div ref={stepsRef} className="relative bg-white/95 backdrop-blur-sm rounded-2xl p-6">
           <StepConnector activeStep={activeStep} totalSteps={steps.length} />
           <div className="grid md:grid-cols-5 gap-4 relative z-10">
             {steps.map((step, index) => (
