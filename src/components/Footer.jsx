@@ -10,8 +10,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="py-16 border-t border-border">
-      <div className="max-w-6xl mx-auto px-6">
+    <footer className="py-16">
+      <div className="max-w-6xl mx-auto px-6 bg-white/95 backdrop-blur-sm rounded-2xl p-8">
         <div className="grid md:grid-cols-5 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
