@@ -592,7 +592,7 @@ function ExampleCard({ scenarios, isPassing, delay }) {
 
 export function ExampleOutput() {
   return (
-    <section className="py-24 px-6 bg-surface/50">
+    <section className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

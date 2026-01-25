@@ -147,7 +147,7 @@ export function HowItWorks() {
   }, [stepsInView]);
 
   return (
-    <section id="how-it-works" className="py-24 px-6 bg-background/80">
+    <section id="how-it-works" className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div

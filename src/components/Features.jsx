@@ -101,7 +101,7 @@ function FeatureBlock({ feature, index }) {
 
 export function Features() {
   return (
-    <section id="features" className="py-24 bg-background/80">
+    <section id="features" className="py-24">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">

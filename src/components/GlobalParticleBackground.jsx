@@ -27,26 +27,31 @@ export function GlobalParticleBackground() {
       initParticles(window.innerWidth, window.innerHeight);
     };
 
-    // Initialize particles - keep them on edges only
+    // Initialize particles - concentrated on sides only, minimal in center
     const initParticles = (width, height) => {
       const count = getParticleCount();
-      const safeZoneStart = width * 0.2;  // Left boundary of safe zone
-      const safeZoneEnd = width * 0.8;    // Right boundary of safe zone
 
       particles = Array(count).fill(null).map(() => {
-        const isLeftSide = Math.random() > 0.5;
-        const x = isLeftSide
-          ? Math.random() * safeZoneStart  // Left edge (0-20%)
-          : safeZoneEnd + Math.random() * (width - safeZoneEnd);  // Right edge (80-100%)
+        // Only on sides - no center particles
+        const isLeftSide = Math.random() < 0.5;
+        let x;
+
+        if (isLeftSide) {
+          // Left side (0-20% of width)
+          x = Math.random() * width * 0.2;
+        } else {
+          // Right side (80-100% of width)
+          x = width * 0.8 + Math.random() * width * 0.2;
+        }
 
         return {
           x,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
           radius: 2 + Math.random() * 3,
           isAccent: Math.random() > 0.7,
-          isLeftSide,  // Track which side this particle belongs to
+          isLeftSide, // Track which side particle belongs to
         };
       });
     };
@@ -55,24 +60,19 @@ export function GlobalParticleBackground() {
     function animate() {
       const width = window.innerWidth;
       const height = window.innerHeight;
-      const safeZoneStart = width * 0.2;
-      const safeZoneEnd = width * 0.8;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Draw connections - only between particles on the same side
+      // Draw connections between nearby particles
       ctx.lineWidth = 1;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
-          // Only connect particles on the same side
-          if (particles[i].isLeftSide !== particles[j].isLeftSide) continue;
-
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 180) {
-            const opacity = 0.25 * (1 - dist / 180);
+          if (dist < 150) {
+            const opacity = 0.2 * (1 - dist / 150);
             if (particles[i].isAccent || particles[j].isAccent) {
               ctx.strokeStyle = `rgba(34, 197, 94, ${opacity * 0.8})`;
             } else {
@@ -87,27 +87,30 @@ export function GlobalParticleBackground() {
       }
 
       // Draw and update particles
+      const leftBound = width * 0.2;
+      const rightBound = width * 0.8;
+
       particles.forEach((p) => {
         // Update position
         p.x += p.vx;
         p.y += p.vy;
 
-        // Bounce off edges and safe zone boundaries
+        // Keep particles on their respective sides
         if (p.isLeftSide) {
-          // Left side particles: stay between 0 and safeZoneStart
-          if (p.x < 0 || p.x > safeZoneStart) p.vx *= -1;
-          p.x = Math.max(0, Math.min(safeZoneStart, p.x));
+          // Left side particles stay in 0-20% zone
+          if (p.x < 0 || p.x > leftBound) p.vx *= -1;
+          p.x = Math.max(0, Math.min(leftBound, p.x));
         } else {
-          // Right side particles: stay between safeZoneEnd and width
-          if (p.x < safeZoneEnd || p.x > width) p.vx *= -1;
-          p.x = Math.max(safeZoneEnd, Math.min(width, p.x));
+          // Right side particles stay in 80-100% zone
+          if (p.x < rightBound || p.x > width) p.vx *= -1;
+          p.x = Math.max(rightBound, Math.min(width, p.x));
         }
 
-        // Vertical bounds unchanged
+        // Vertical bounds
         if (p.y < 0 || p.y > height) p.vy *= -1;
         p.y = Math.max(0, Math.min(height, p.y));
 
-        // Draw particle with glow effect for better visibility
+        // Draw particle with glow effect
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
 
@@ -123,7 +126,7 @@ export function GlobalParticleBackground() {
           ctx.fillStyle = 'rgba(139, 92, 246, 0.55)';
         }
         ctx.fill();
-        ctx.shadowBlur = 0;  // Reset shadow for next iteration
+        ctx.shadowBlur = 0;
       });
 
       animationId = requestAnimationFrame(animate);
@@ -142,7 +145,7 @@ export function GlobalParticleBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-screen h-screen pointer-events-none blur-[3px]"
+      className="fixed inset-0 w-screen h-screen pointer-events-none"
       style={{ zIndex: 0 }}
     />
   );

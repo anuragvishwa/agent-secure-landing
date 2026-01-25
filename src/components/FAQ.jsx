@@ -70,7 +70,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="py-24 px-6 bg-surface/50">
+    <section id="faq" className="py-24 px-6">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <motion.div

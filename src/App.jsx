@@ -21,27 +21,13 @@ function App() {
         <Navbar />
         <main>
           <Hero />
-          <div className="bg-surface">
-            <WhyExists />
-          </div>
-          <div className="bg-white">
-            <Features />
-          </div>
-          <div className="bg-surface">
-            <ExampleOutput />
-          </div>
-          <div className="bg-white">
-            <HowItWorks />
-          </div>
-          <div className="bg-surface">
-            <Pricing />
-          </div>
-          <div className="bg-white">
-            <FAQ />
-          </div>
-          <div className="bg-surface">
-            <CTA />
-          </div>
+          <WhyExists />
+          <Features />
+          <ExampleOutput />
+          <HowItWorks />
+          <Pricing />
+          <FAQ />
+          <CTA />
         </main>
         <Footer />
       </div>
